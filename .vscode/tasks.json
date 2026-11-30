@@ -1,0 +1,85 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Compilar",
+      "type": "process",
+      "command": "${workspaceFolder}/compilar.bat",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": ["$msCompile"],
+      "group": "build",
+      "presentation": { "reveal": "always", "clear": true }
+    },
+    {
+      "label": "Compilar y ejecutar prueba.txt",
+      "type": "process",
+      "command": "${workspaceFolder}/build/Compilador.exe",
+      "args": ["prueba.txt", "-e"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "dependsOn": "Compilar",
+      "problemMatcher": [],
+      "group": { "kind": "build", "isDefault": true },
+      "presentation": { "reveal": "always", "focus": true, "clear": true }
+    },
+    {
+      "label": "Compilar y ejecutar ejemplo.txt",
+      "type": "process",
+      "command": "${workspaceFolder}/build/Compilador.exe",
+      "args": ["ejemplo.txt", "-q", "-e"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "dependsOn": "Compilar",
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "focus": true, "clear": true }
+    },
+    {
+      "label": "Compilar y ejecutar archivo abierto",
+      "type": "process",
+      "command": "${workspaceFolder}/build/Compilador.exe",
+      "args": ["${file}", "-q", "-e"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "dependsOn": "Compilar",
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "focus": true, "clear": true }
+    },
+    {
+      "label": "emu8086: generar enteros.txt",
+      "type": "process",
+      "command": "${workspaceFolder}/build/Compilador.exe",
+      "args": ["enteros.txt", "-q", "-8086"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "dependsOn": "Compilar",
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "focus": true, "clear": true }
+    },
+    {
+      "label": "emu8086: generar archivo abierto",
+      "type": "process",
+      "command": "${workspaceFolder}/build/Compilador.exe",
+      "args": ["${file}", "-q", "-8086"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "dependsOn": "Compilar",
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "focus": true, "clear": true }
+    },
+    {
+      "label": "Compilar errores.txt (errores semanticos)",
+      "type": "process",
+      "command": "${workspaceFolder}/build/Compilador.exe",
+      "args": ["errores.txt", "-q"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "dependsOn": "Compilar",
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "focus": true, "clear": true }
+    },
+    {
+      "label": "Compilar sintaxis.txt (error sintactico)",
+      "type": "process",
+      "command": "${workspaceFolder}/build/Compilador.exe",
+      "args": ["sintaxis.txt"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "dependsOn": "Compilar",
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "focus": true, "clear": true }
+    }
+  ]
+}

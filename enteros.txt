@@ -1,0 +1,56 @@
+int contador;
+
+int factorial(int n) {
+    if (n <= 1) return 1;
+    return n * factorial(n - 1);
+}
+
+int mcd(int a, int b) {
+    int t;
+    while (b != 0) {
+        t = a - (a / b) * b;
+        a = b;
+        b = t;
+    }
+    return a;
+}
+
+int esPrimo(int n) {
+    int d;
+    if (n < 2) return 0;
+    d = 2;
+    while (d * d <= n) {
+        if (n - (n / d) * d == 0) return 0;
+        d = d + 1;
+    }
+    return 1;
+}
+
+void main() {
+    int i, suma;
+
+    imprime("Factoriales:");
+    i = 1;
+    while (i <= 7) {
+        imprime(i, "! =", factorial(i));
+        i = i + 1;
+    }
+
+    imprime("mcd(84, 36) =", mcd(84, 36));
+
+    suma = 0;
+    contador = 0;
+    i = 1;
+    while (i <= 30) {
+        if (esPrimo(i)) {
+            suma = suma + i;
+            contador = contador + 1;
+        }
+        i = i + 1;
+    }
+    imprime("Primos hasta 30:", contador, "  suma =", suma);
+
+    imprime("-15 / 4 =", -15 / 4, "   10 - 25 =", 10 - 25);
+    if (suma > 100 && !(contador == 0)) imprime("suma > 100: verdadero");
+    else imprime("suma > 100: falso");
+}

@@ -1,0 +1,33 @@
+int contador, total;
+float promedio;
+
+float calcula(int a, int b) {
+    float r;
+    if (a + b > 0) {
+        r = 1.5 * 2.0;
+    }
+    else r = 0.0;
+    return r;
+}
+
+int suma(int x, int y) {
+    return x + y;
+}
+
+void main() {
+    int i;
+    i = 0;
+    total = 0;
+    while (i < 10 && !(i == 5)) {
+        total = suma(total, i * 2);
+        i = i + 1;
+    }
+    promedio = calcula(total, -i);
+    if (promedio >= 70.0 || total != 0) contador = 1;
+
+    imprime("i al salir del while:", i);
+    imprime("total =", total);
+    imprime("promedio =", promedio);
+    imprime("contador =", contador);
+    return;
+}

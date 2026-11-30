@@ -1,0 +1,18 @@
+// Programa de prueba con comentarios
+/* Comentario
+   de varias
+   lineas */
+int total; // variable global
+
+/***** comentario con asteriscos *****/
+int divide(int a, int b) {
+    return a / b;   // division normal
+}
+
+void main() {
+    int x;
+    x = 100 / /* comentario en medio */ 4;
+    total = divide(x, 5);   /* total = 25 / 5 */
+    imprime("x =", x, " total =", total);
+}
+// comentario final sin salto de linea

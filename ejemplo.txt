@@ -1,0 +1,58 @@
+int resultado;
+
+int factorial(int n) {
+    if (n <= 1) return 1;
+    return n * factorial(n - 1);
+}
+
+int fibonacci(int n) {
+    int a, b, t, i;
+    a = 0;
+    b = 1;
+    i = 0;
+    while (i < n) {
+        t = a + b;
+        a = b;
+        b = t;
+        i = i + 1;
+    }
+    return a;
+}
+
+float area(float base, float altura) {
+    return base * altura / 2.0;
+}
+
+int maximo(int x, int y) {
+    if (x > y) return x;
+    else return y;
+}
+
+void main() {
+    int i;
+    float pi, r;
+
+    imprime("--- Factoriales ---");
+    i = 1;
+    while (i <= 10) {
+        imprime(i, "! =", factorial(i));
+        i = i + 1;
+    }
+
+    imprime("--- Fibonacci ---");
+    imprime("fib(20) =", fibonacci(20));
+
+    imprime("--- Flotantes ---");
+    pi = 3.14159;
+    r = 2.5;
+    imprime("area del circulo r=2.5:", pi * r * r);
+    imprime("area del triangulo 10 x 7:", area(10.0, 7.0));
+    imprime("-r =", -r);
+
+    imprime("--- Logica ---");
+    imprime("maximo(17, 42) =", maximo(17, 42));
+    imprime("7 / 2 =", 7 / 2, "   7.0 / 2.0 =", 7.0 / 2.0);
+    if (pi > 3.0 && !(r == 0.0)) imprime("pi > 3 y r != 0: verdadero");
+    resultado = factorial(5) - maximo(100, 20);
+    imprime("factorial(5) - maximo(100, 20) =", resultado);
+}

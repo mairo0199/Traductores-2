@@ -1,0 +1,17 @@
+int doble(int n) {
+    return n * 2;
+}
+
+
+void main() {
+    int x, i;
+    x = doble(21);
+    imprime("El doble de 21 es", x);
+
+    i = 1;
+    while (i <= 5) {
+        imprime("Vuelta", i);
+    {    i = i + 1;
+    }]]]]
+
+}
